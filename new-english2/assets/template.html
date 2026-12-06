@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{LESSON_NO}} {{TITLE_EN}}</title>
+<style>
+  @page { size: A4 landscape; margin: 12mm; }
+
+  :root{
+    --ink:#233244; --gray:#6b7a8a; --rule:#cfd8e0;
+    /* 四色语义：o 短语搭配 / g 词汇用法 / b 其他语法 / p 副词修饰 */
+    --o:#FF9F43; --o-d:#d97a16; --o-bg:rgba(255,159,67,.36); --o-soft:#fff3e6;
+    --g:#27ae60; --g-d:#1e8449; --g-bg:rgba(39,174,96,.30); --g-soft:#e9f7ea;
+    --b:#2E7CD6; --b-d:#1f5fa8; --b-bg:rgba(46,124,214,.28); --b-soft:#e8f2fc;
+    --p:#7C6FE0; --p-d:#5e4fc7; --p-bg:rgba(124,111,224,.28); --p-soft:#f1ecfc;
+    /* 16 时态配色：t1..t16，每种时态一色 */
+    --t1:#dd3c3c; --t1-d:#7a2121; --t1-bg:rgba(221,60,60,.30); --t1-soft:#fbe8e8;
+    --t2:#ca652b; --t2-d:#6f3818; --t2-bg:rgba(202,101,43,.30); --t2-soft:#f9ede6;
+    --t3:#e6b619; --t3-d:#7f640e; --t3-bg:rgba(230,182,25,.30); --t3-soft:#fcf6e3;
+    --t4:#a1b234; --t4-d:#59621d; --t4-bg:rgba(161,178,52,.30); --t4-soft:#f4f6e7;
+    --t5:#68a136; --t5-d:#39591e; --t5-bg:rgba(104,161,54,.30); --t5-soft:#edf4e7;
+    --t6:#2e8a7a; --t6-d:#194c43; --t6-bg:rgba(46,138,122,.30); --t6-soft:#e6f1ef;
+    --t7:#2c8896; --t7-d:#184b52; --t7-bg:rgba(44,136,150,.30); --t7-soft:#e6f1f2;
+    --t8:#3079a6; --t8-d:#1a435b; --t8-bg:rgba(48,121,166,.30); --t8-soft:#e6eff4;
+    --t9:#2b65ca; --t9-d:#18386f; --t9-bg:rgba(43,101,202,.30); --t9-soft:#e6edf9;
+    --t10:#4146c8; --t10-d:#24266e; --t10-bg:rgba(65,70,200,.30); --t10-soft:#e8e9f8;
+    --t11:#7553c6; --t11-d:#402e6d; --t11-bg:rgba(117,83,198,.30); --t11-soft:#eeeaf8;
+    --t12:#a353c6; --t12-d:#5a2e6d; --t12-bg:rgba(163,83,198,.30); --t12-soft:#f4eaf8;
+    --t13:#cb4dc3; --t13-d:#702a6b; --t13-bg:rgba(203,77,195,.30); --t13-soft:#f9eaf8;
+    --t14:#d14795; --t14-d:#732752; --t14-bg:rgba(209,71,149,.30); --t14-soft:#f9e9f2;
+    --t15:#da4e73; --t15-d:#782b3f; --t15-bg:rgba(218,78,115,.30); --t15-soft:#fbeaee;
+    --t16:#cc3338; --t16-d:#701c1f; --t16-bg:rgba(204,51,56,.30); --t16-soft:#f9e7e7;
+    --yellow:#FFD93D; --pink:#F8C8DC;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  body{
+    background:#e9e9ec;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,"Segoe UI",sans-serif;
+    color:var(--ink);
+  }
+
+  /* 273mm x 186mm = A4 横向减去 12mm 页边距；高度写死，防止溢出到第二页 */
+  .page{
+    width:273mm; height:186mm; overflow:hidden;
+    padding:2.4mm 3mm; margin:6mm auto; background:#fff;
+    border:1px solid var(--rule); border-radius:3mm;
+    display:flex; flex-direction:column; gap:2mm;
+  }
+  @media print{ body{background:#fff} .page{margin:0; box-shadow:none; border:none; border-radius:0;} }
+
+  /* ---------- ① 顶部标题栏 ---------- */
+  .topbar{
+    display:flex; align-items:center; gap:3mm;
+    padding:2.4mm 3.5mm; border-radius:2.4mm;
+    background:linear-gradient(90deg,#fdf3c7,#eaf4ff); border:1.2px solid #f2e2a4;
+  }
+  .series{ background:var(--b); color:#fff; font-weight:700; font-size:9.5pt; padding:1mm 3mm; border-radius:2mm; white-space:nowrap; }
+  .lesson-no{ background:var(--yellow); color:#3a2f00; font-weight:900; font-size:10.5pt; padding:1mm 3.2mm; border-radius:2mm; white-space:nowrap; }
+  .title-en{ font-size:16pt; font-weight:900; color:var(--b-d); letter-spacing:.2pt; }
+  .title-cn{ font-size:10.5pt; color:var(--ink); margin-left:auto; white-space:nowrap; }
+
+  /* ---------- ② 听力导入区 ---------- */
+  .listening{ display:flex; gap:3mm; }
+  .listen-box{
+    flex:1; background:var(--pink); border-left:1.5mm solid #e58bb0;
+    border-radius:2mm; padding:1.8mm 3mm;
+  }
+  .listen-en{ margin:0; font-size:10pt; font-weight:700; color:#8a2b55; }
+  .listen-cn{ margin:.4mm 0 0; font-size:8.4pt; color:#7a5566; }
+  .listen-q{
+    flex:1; background:#FFF3B0; border-left:1.5mm solid var(--yellow);
+    border-radius:2mm; padding:1.8mm 3mm; display:flex; flex-direction:column; justify-content:center;
+    font-size:10pt; font-weight:800; color:#6b5300;
+  }
+
+  /* ---------- ③ 主体：左栏（课文 + 三卡）/ 右栏（重点解析） ---------- */
+  .main{ display:flex; gap:3mm; flex:1 1 auto; min-height:0; overflow:hidden; }
+
+  .left{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2mm; min-height:0; }
+
+  .passage{
+    flex:1 1 auto; min-width:0; min-height:45mm; overflow:hidden;
+    background:#f7fbff; border:1.2px dashed #b9dcf3; border-radius:2.4mm;
+    padding:3mm 3.5mm; font-size:11pt; line-height:1.72; text-align:justify;
+  }
+  .passage p{ margin:0 0 2.4mm; }
+  .passage p:last-child{ margin-bottom:0; }
+
+  .notes{
+    flex:0 1 auto; max-width:40%; min-width:34%; overflow:hidden;
+    border:1.2px solid #cfe6f7; border-radius:2.4mm; background:#fff;
+    padding:1.4mm 2.2mm; display:flex; flex-direction:column;
+  }
+  .notes-title{ margin:0 0 .6mm; font-size:9.2pt; font-weight:900; color:var(--b-d); }
+  .legend{ display:flex; flex-wrap:wrap; gap:1mm 3mm; margin:0 0 1mm; font-size:7.6pt; color:#44566a; }
+  .legend i{ display:inline-block; width:2.2mm; height:2.2mm; border-radius:50%; margin-right:1.2mm; }
+  .legend .lg-o i{ background:var(--o); } .legend .lg-g i{ background:var(--g); }
+  .legend .lg-b i{ background:var(--b); } .legend .lg-p i{ background:var(--p); }
+  .legend .lg-t i{ background:linear-gradient(135deg,#E74C3C,#2E7CD6,#7C6FE0); }
+
+  .note-list{ margin:0; padding:0; list-style:none; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+  .note{ display:flex; gap:1.5mm; padding:.3mm 1.3mm; border-radius:1.6mm; border-left:1.4mm solid var(--gray); }
+  .idx{
+    flex:none; width:3.4mm; height:3.4mm; color:#fff; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:7.2pt; margin-top:.2mm;
+  }
+  .note-body{ min-width:0; }
+  .note-head{ margin:0; font-family:Arial,"Segoe UI",sans-serif; }
+  .note-head b{ font-size:7.3pt; }
+  .tag{ display:inline-block; font-size:6.4pt; font-weight:700; border-radius:1.2mm; padding:0 1.4mm; margin-left:1.2mm; }
+  .note-mean{ margin:.15mm 0 0; font-size:7.1pt; color:var(--ink); line-height:1.12; }
+  .note-eg{ margin:.15mm 0 0; font-style:italic; color:var(--gray); font-size:6.7pt; line-height:1.12; }
+  .note-eg::before{ content:"e.g. "; font-style:normal; font-weight:700; }
+
+  .n-o{ background:var(--o-soft); border-left-color:var(--o); }
+  .n-g{ background:var(--g-soft); border-left-color:var(--g); }
+  .n-b{ background:var(--b-soft); border-left-color:var(--b); }
+  .n-p{ background:var(--p-soft); border-left-color:var(--p); }
+  .n-o .idx{ background:var(--o); } .n-o .note-head b, .n-o .tag{ color:var(--o-d); } .n-o .tag{ background:var(--o-soft); }
+  .n-g .idx{ background:var(--g); } .n-g .note-head b, .n-g .tag{ color:var(--g-d); } .n-g .tag{ background:var(--g-soft); }
+  .n-b .idx{ background:var(--b); } .n-b .note-head b, .n-b .tag{ color:var(--b-d); } .n-b .tag{ background:var(--b-soft); }
+  .n-p .idx{ background:var(--p); } .n-p .note-head b, .n-p .tag{ color:var(--p-d); } .n-p .tag{ background:var(--p-soft); }
+
+  .hl-t1{ background:var(--t1-bg); }
+  .mk-t1{ background:var(--t1); }
+  .n-t1{ background:var(--t1-soft); border-left-color:var(--t1); }
+  .n-t1 .idx{ background:var(--t1); }
+  .n-t1 .note-head b, .n-t1 .tag{ color:var(--t1-d); }
+  .n-t1 .tag{ background:var(--t1-soft); }
+  .hl-t2{ background:var(--t2-bg); }
+  .mk-t2{ background:var(--t2); }
+  .n-t2{ background:var(--t2-soft); border-left-color:var(--t2); }
+  .n-t2 .idx{ background:var(--t2); }
+  .n-t2 .note-head b, .n-t2 .tag{ color:var(--t2-d); }
+  .n-t2 .tag{ background:var(--t2-soft); }
+  .hl-t3{ background:var(--t3-bg); }
+  .mk-t3{ background:var(--t3); }
+  .n-t3{ background:var(--t3-soft); border-left-color:var(--t3); }
+  .n-t3 .idx{ background:var(--t3); }
+  .n-t3 .note-head b, .n-t3 .tag{ color:var(--t3-d); }
+  .n-t3 .tag{ background:var(--t3-soft); }
+  .hl-t4{ background:var(--t4-bg); }
+  .mk-t4{ background:var(--t4); }
+  .n-t4{ background:var(--t4-soft); border-left-color:var(--t4); }
+  .n-t4 .idx{ background:var(--t4); }
+  .n-t4 .note-head b, .n-t4 .tag{ color:var(--t4-d); }
+  .n-t4 .tag{ background:var(--t4-soft); }
+  .hl-t5{ background:var(--t5-bg); }
+  .mk-t5{ background:var(--t5); }
+  .n-t5{ background:var(--t5-soft); border-left-color:var(--t5); }
+  .n-t5 .idx{ background:var(--t5); }
+  .n-t5 .note-head b, .n-t5 .tag{ color:var(--t5-d); }
+  .n-t5 .tag{ background:var(--t5-soft); }
+  .hl-t6{ background:var(--t6-bg); }
+  .mk-t6{ background:var(--t6); }
+  .n-t6{ background:var(--t6-soft); border-left-color:var(--t6); }
+  .n-t6 .idx{ background:var(--t6); }
+  .n-t6 .note-head b, .n-t6 .tag{ color:var(--t6-d); }
+  .n-t6 .tag{ background:var(--t6-soft); }
+  .hl-t7{ background:var(--t7-bg); }
+  .mk-t7{ background:var(--t7); }
+  .n-t7{ background:var(--t7-soft); border-left-color:var(--t7); }
+  .n-t7 .idx{ background:var(--t7); }
+  .n-t7 .note-head b, .n-t7 .tag{ color:var(--t7-d); }
+  .n-t7 .tag{ background:var(--t7-soft); }
+  .hl-t8{ background:var(--t8-bg); }
+  .mk-t8{ background:var(--t8); }
+  .n-t8{ background:var(--t8-soft); border-left-color:var(--t8); }
+  .n-t8 .idx{ background:var(--t8); }
+  .n-t8 .note-head b, .n-t8 .tag{ color:var(--t8-d); }
+  .n-t8 .tag{ background:var(--t8-soft); }
+  .hl-t9{ background:var(--t9-bg); }
+  .mk-t9{ background:var(--t9); }
+  .n-t9{ background:var(--t9-soft); border-left-color:var(--t9); }
+  .n-t9 .idx{ background:var(--t9); }
+  .n-t9 .note-head b, .n-t9 .tag{ color:var(--t9-d); }
+  .n-t9 .tag{ background:var(--t9-soft); }
+  .hl-t10{ background:var(--t10-bg); }
+  .mk-t10{ background:var(--t10); }
+  .n-t10{ background:var(--t10-soft); border-left-color:var(--t10); }
+  .n-t10 .idx{ background:var(--t10); }
+  .n-t10 .note-head b, .n-t10 .tag{ color:var(--t10-d); }
+  .n-t10 .tag{ background:var(--t10-soft); }
+  .hl-t11{ background:var(--t11-bg); }
+  .mk-t11{ background:var(--t11); }
+  .n-t11{ background:var(--t11-soft); border-left-color:var(--t11); }
+  .n-t11 .idx{ background:var(--t11); }
+  .n-t11 .note-head b, .n-t11 .tag{ color:var(--t11-d); }
+  .n-t11 .tag{ background:var(--t11-soft); }
+  .hl-t12{ background:var(--t12-bg); }
+  .mk-t12{ background:var(--t12); }
+  .n-t12{ background:var(--t12-soft); border-left-color:var(--t12); }
+  .n-t12 .idx{ background:var(--t12); }
+  .n-t12 .note-head b, .n-t12 .tag{ color:var(--t12-d); }
+  .n-t12 .tag{ background:var(--t12-soft); }
+  .hl-t13{ background:var(--t13-bg); }
+  .mk-t13{ background:var(--t13); }
+  .n-t13{ background:var(--t13-soft); border-left-color:var(--t13); }
+  .n-t13 .idx{ background:var(--t13); }
+  .n-t13 .note-head b, .n-t13 .tag{ color:var(--t13-d); }
+  .n-t13 .tag{ background:var(--t13-soft); }
+  .hl-t14{ background:var(--t14-bg); }
+  .mk-t14{ background:var(--t14); }
+  .n-t14{ background:var(--t14-soft); border-left-color:var(--t14); }
+  .n-t14 .idx{ background:var(--t14); }
+  .n-t14 .note-head b, .n-t14 .tag{ color:var(--t14-d); }
+  .n-t14 .tag{ background:var(--t14-soft); }
+  .hl-t15{ background:var(--t15-bg); }
+  .mk-t15{ background:var(--t15); }
+  .n-t15{ background:var(--t15-soft); border-left-color:var(--t15); }
+  .n-t15 .idx{ background:var(--t15); }
+  .n-t15 .note-head b, .n-t15 .tag{ color:var(--t15-d); }
+  .n-t15 .tag{ background:var(--t15-soft); }
+  .hl-t16{ background:var(--t16-bg); }
+  .mk-t16{ background:var(--t16); }
+  .n-t16{ background:var(--t16-soft); border-left-color:var(--t16); }
+  .n-t16 .idx{ background:var(--t16); }
+  .n-t16 .note-head b, .n-t16 .tag{ color:var(--t16-d); }
+  .n-t16 .tag{ background:var(--t16-soft); }
+
+  .mk-o{ background:var(--o); } .mk-g{ background:var(--g); }
+  .mk-b{ background:var(--b); } .mk-p{ background:var(--p); }
+
+  /* ---------- 课文内荧光标记：黑字 + 同色底 ---------- */
+  .hl{ color:#111; font-weight:600; padding:0 1mm; border-radius:.8mm; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .hl-o{ background:var(--o-bg); } .hl-g{ background:var(--g-bg); }
+  .hl-b{ background:var(--b-bg); } .hl-p{ background:var(--p-bg); }
+
+  /* 课文内编号徽章：同色实心圆 + 白色粗体数字，置于高亮短语前，与右侧解析圆标一一对应 */
+  .mk{
+    display:inline-block; width:2.9mm; height:2.9mm; margin:0 .6mm 0 .2mm;
+    border-radius:50%; color:#fff; font-weight:800; font-family:Arial,"Segoe UI",sans-serif;
+    font-size:7.4pt; line-height:2.9mm; text-align:center; vertical-align:baseline;
+  }
+
+  /* ---------- ④ 左栏底部三卡：语法 / 短语 / 结构（高度随内容自适应，最小 22mm） ---------- */
+  .cards{ display:flex; gap:3mm; flex:0 0 auto; min-height:22mm; }
+  .card{ flex:1 1 0; min-width:0; border:1.2px solid #e3eef7; border-radius:2.4mm; overflow:hidden; }
+  .card h3{ margin:0; padding:1.4mm 3mm; font-size:9pt; font-weight:800; color:#fff; }
+  .card ul{ margin:0; padding:1.6mm 3mm 1.6mm 5mm; font-size:8pt; line-height:1.55; }
+  .card li{ margin-bottom:.6mm; }
+  .card-purple h3{ background:var(--p); }
+  .card-orange h3{ background:var(--o); }
+  .card-green h3{ background:var(--g); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ① 标题栏 -->
+  <header class="topbar">
+    <span class="series">{{SERIES}}</span>
+    <span class="lesson-no">{{LESSON_NO}}</span>
+    <span class="title-en">{{TITLE_EN}}</span>
+    <span class="title-cn">{{TITLE_CN}}</span>
+  </header>
+
+  <!-- ② 听力导入区 -->
+  <section class="listening">
+    <div class="listen-box">
+      <p class="listen-en">First listen and then answer the question.</p>
+      <p class="listen-cn">先听录音，然后回答以下问题。</p>
+    </div>
+    <div class="listen-q">{{LISTENING_Q_EN}}</div>
+  </section>
+
+  <!-- ③ 左栏：上部课文 + 下部三卡；右栏：重点解析（宽度 ≤40%，随内容长短） -->
+  <div class="main">
+    <div class="left">
+      <article class="passage">
+        <!-- 标注写法：编号徽章在前，高亮短语在后；徽章类 / 高亮类 / 解析条目类三者同色
+             非时态：mk-o/hl-o/n-o（短语）、n-g（词汇）、n-b（其他语法）、n-p（副词）
+             时态：  mk-t6/hl-t6/n-t6（过去进行时，t1..t16 按时态表选用） -->
+        <p>{{PASSAGE_P1}}</p>
+        <p>{{PASSAGE_P2}}</p>
+      </article>
+
+      <!-- ④ 左栏底部三卡 -->
+      <div class="cards">
+        <section class="card card-purple">
+          <h3>核心语法 / Grammar</h3>
+          <ul>
+            <li>{{CARD_B1}}</li>
+            <li>{{CARD_B2}}</li>
+            <li>{{CARD_B3}}</li>
+          </ul>
+        </section>
+        <section class="card card-orange">
+          <h3>重点短语 / Phrases</h3>
+          <ul>
+            <li>{{CARD_O1}}</li>
+            <li>{{CARD_O2}}</li>
+            <li>{{CARD_O3}}</li>
+          </ul>
+        </section>
+        <section class="card card-green">
+          <h3>课文结构 / Structure</h3>
+          <ul>
+            <li>{{CARD_G1}}</li>
+            <li>{{CARD_G2}}</li>
+            <li>{{CARD_G3}}</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <h2 class="notes-title">重点解析 / Key Points</h2>
+      <div class="legend">
+        <span class="lg-o"><i></i>短语搭配</span>
+        <span class="lg-g"><i></i>词汇用法</span>
+        <span class="lg-b"><i></i>其他语法</span>
+        <span class="lg-p"><i></i>副词修饰</span>
+        <span class="lg-t"><i></i>时态</span>
+      </div>
+      <ol class="note-list">
+        <!-- 每条：编号圆标 + 类别色 + 英文词条 + 类别小标签 + 中文释义 + 英文例句 -->
+        <li class="note n-o">
+          <div class="idx">1</div>
+          <div class="note-body">
+            <p class="note-head"><b>{{NOTE_WORD}}</b><span class="tag">短语搭配</span></p>
+            <p class="note-mean">{{NOTE_MEANING}}</p>
+            <p class="note-eg">{{NOTE_EXAMPLE}}</p>
+          </div>
+        </li>
+      </ol>
+    </aside>
+  </div>
+
+</div>
+</body>
+</html>
