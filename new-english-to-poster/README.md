@@ -32,12 +32,8 @@ new-english-to-poster/
 ```
 
 ## 安装
-
-把整个 `new-english-to-poster` 文件夹放进豆包的用户技能目录：
-
-```
-%USERPROFILE%\.doubao\agent_mode\workspace\.user_skills\new-english-to-poster\
-```
+把这段提示词复制后，发给豆包，选工作模式
+豆包帮我安装github上的这个skill [https://github.com/eyelivermore/myskill-repositories/tree/543d237d9b53b25fb2b158ee14720dc4392d640b/new-english-to-poster](https://github.com/eyelivermore/myskill-repositories/tree/543d237d9b53b25fb2b158ee14720dc4392d640b/new-english-to-poster)
 
 重启会话后生效。
 
