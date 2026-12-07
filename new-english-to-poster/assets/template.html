@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{EN_TITLE}} 课文精读图</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#eef1f6; }
+  body { font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif; }
+
+  .page {
+    width:3200px; height:1800px; background:#ffffff;
+    padding:30px 40px 28px; display:flex; flex-direction:column; gap:16px;
+    overflow:hidden;
+  }
+
+  /* ===== 顶部标题栏 ===== */
+  .header {
+    background:linear-gradient(100deg,#16325c 0%,#1f4a86 60%,#2563a8 100%);
+    border-radius:24px; padding:18px 36px; color:#fff;
+    display:flex; align-items:center; gap:32px;
+  }
+  .header .badge-book {
+    background:rgba(255,255,255,.16); border:1.5px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:10px 24px; font-size:27px; letter-spacing:2px; white-space:nowrap;
+  }
+  .header .lesson { font-size:30px; font-weight:600; opacity:.92; white-space:nowrap; }
+  .header .titles { display:flex; flex-direction:column; gap:6px; }
+  .header .en { font-size:44px; font-weight:800; letter-spacing:1px; }
+  .header .zh { font-size:27px; font-weight:500; opacity:.9; }
+
+  /* ===== 听力问题区 ===== */
+  .listening {
+    background:#fff7dd; border-left:10px solid #f0c431; border-radius:18px;
+    padding:16px 28px; display:flex; align-items:center; gap:36px;
+  }
+  .listening .instruction { font-size:27px; color:#5a4a10; line-height:1.6; }
+  .listening .instruction b { display:block; font-size:28px; }
+  .listening .question {
+    margin-left:auto; font-size:30px; font-weight:700; color:#3d3308;
+    background:#fff; border-radius:14px; padding:14px 26px;
+  }
+
+  /* ===== 主区域 ===== */
+  .main { flex:1; min-height:0; display:flex; gap:28px; }
+  .left-col { flex:1.62; min-width:0; display:flex; flex-direction:column; gap:22px; }
+
+  /* 课文卡片 */
+  .text-card {
+    flex:1; min-height:0; border:2px solid #dbe4f0; border-radius:22px;
+    padding:30px 36px; position:relative; background:#fff;
+  }
+  .text-card .illu {
+    float:right; width:390px; margin:6px 0 10px 32px; border-radius:16px;
+  }
+  .text-card p { font-size:34px; line-height:1.9; color:#1c2733; margin-bottom:18px; }
+  .text-card p:last-child { margin-bottom:0; }
+
+  /* 底部三卡 */
+  .bottom-cards { display:flex; gap:24px; height:296px; }
+  .card {
+    flex:1; border-radius:20px; overflow:hidden; background:#f7f9fc;
+    display:flex; flex-direction:column;
+  }
+  .card .card-head { color:#fff; font-size:25px; font-weight:700; padding:12px 24px; }
+  .card .card-body { padding:12px 24px; font-size:21px; line-height:1.4; }
+  .card ul { list-style:none; }
+  .card li { margin-bottom:5px; }
+  .card li:last-child { margin-bottom:0; }
+  .head-blue { background:#2563c9; }
+  .head-orange { background:#e8830c; }
+  .head-green { background:#2e9e5b; }
+
+  /* ===== 右侧解析栏 ===== */
+  .notes {
+    flex:1; max-width:37%; background:#f7f9fc; border-radius:22px;
+    padding:18px 24px; display:flex; flex-direction:column; gap:9px; overflow:hidden;
+  }
+  .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:21px; color:#445060; }
+  .legend span { display:inline-flex; align-items:center; gap:8px; }
+  .dot { width:19px; height:19px; border-radius:50%; display:inline-block; }
+
+  .note-list { list-style:none; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
+  .note { display:flex; gap:11px; }
+  .note-body { flex:1; min-width:0; }
+  .note-head { display:flex; align-items:baseline; gap:11px; flex-wrap:wrap; margin-bottom:4px; }
+  .struct { font-size:25px; font-weight:700; color:#1c2733; }
+  .tag { font-size:19px; border-radius:8px; padding:3px 11px; color:#fff; }
+  .note-desc { font-size:21px; color:#3d4a5a; line-height:1.45; margin-bottom:3px; }
+  .note-ex { font-size:19px; color:#6b7787; font-style:italic; line-height:1.4; }
+
+  /* ===== 编号徽章与高亮（徽章/高亮/条目三者同色） ===== */
+  .badge {
+    display:inline-flex; width:28px; height:28px; border-radius:50%; color:#fff;
+    font-weight:700; font-size:19px; align-items:center; justify-content:center;
+    margin:0 5px 0 2px; vertical-align:middle; flex:none;
+  }
+  .hl { padding:2px 7px; border-radius:8px; }
+  .b-blue { background:#2563c9; }  .hl-blue { background:#dce9fb; }
+  .b-orange { background:#e8830c; } .hl-orange { background:#fdecd6; }
+  .b-purple { background:#8e44ad; }  .hl-purple { background:#ecddf3; }
+  .b-green { background:#2e9e5b; }   .hl-green { background:#d9f0e1; }
+  .t-blue { background:#2563c9; }
+  .t-orange { background:#e8830c; }
+  .t-purple { background:#8e44ad; }
+  .t-green { background:#2e9e5b; }
+
+  .flow { font-size:21px; line-height:1.4; }
+  .flow .step { margin-bottom:5px; }
+  .flow .arrow { color:#2e9e5b; font-weight:700; margin:0 0 0 18px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部标题栏 -->
+  <header class="header">
+    <div class="badge-book">{{BOOK_NAME}}</div>
+    <div class="lesson">{{LESSON}}</div>
+    <div class="titles">
+      <div class="en">{{EN_TITLE}}</div>
+      <div class="zh">{{ZH_TITLE}}</div>
+    </div>
+  </header>
+
+  <!-- 听力问题区 -->
+  <section class="listening">
+    <div class="instruction">
+      <b>First listen and then answer the question.</b>
+      {{LISTENING_ZH}}
+    </div>
+    <div class="question">{{QUESTION}}</div>
+  </section>
+
+  <!-- 主区域 -->
+  <section class="main">
+    <div class="left-col">
+      <!-- 课文：每个被高亮结构前挂同色徽章；重复出现的同结构不再编号 -->
+      <div class="text-card">
+        <img class="illu" src="assets/{{ILLUSTRATION}}" alt="课文插画">
+        <!-- 段落示例：徽章类名 b-* 与高亮类名 hl-*、右侧条目 tag t-* 三者同色 -->
+        <p>{{PARAGRAPH_1}}</p>
+        <p>{{PARAGRAPH_2}}</p>
+      </div>
+
+      <!-- 底部三卡 -->
+      <div class="bottom-cards">
+        <div class="card">
+          <div class="card-head head-blue">核心语法总结</div>
+          <div class="card-body">
+            <ul>
+              <li>· {{GRAMMAR_ITEM_1}}</li>
+              <li>· {{GRAMMAR_ITEM_2}}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head head-orange">重点短语</div>
+          <div class="card-body">
+            <ul>
+              <li>· {{PHRASE_ITEM_1}}</li>
+              <li>· {{PHRASE_ITEM_2}}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head head-green">课文结构</div>
+          <div class="card-body flow">
+            <div class="step">{{STRUCTURE_STEP_1}}</div>
+            <div class="arrow">↓</div>
+            <div class="step">{{STRUCTURE_STEP_2}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧知识点解析：条目编号、徽章颜色与课文一一对应 -->
+    <aside class="notes">
+      <div class="legend">
+        <span><i class="dot b-blue"></i>语法·时态·语态</span>
+        <span><i class="dot b-orange"></i>词汇·短语·搭配</span>
+        <span><i class="dot b-purple"></i>句型·从句</span>
+        <span><i class="dot b-green"></i>篇章逻辑</span>
+      </div>
+      <ul class="note-list">
+        <!-- 条目示例：badge 颜色 = 课文徽章颜色 = tag 颜色 -->
+        <li class="note">
+          <span class="badge b-blue">1</span>
+          <div class="note-body">
+            <div class="note-head"><span class="struct">{{CORE_STRUCT}}</span><span class="tag t-blue">{{TAG}}</span></div>
+            <div class="note-desc">{{DESCRIPTION}}</div>
+            <div class="note-ex">例句：{{EXAMPLE}}</div>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </section>
+
+</div>
+</body>
+</html>
