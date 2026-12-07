@@ -8,7 +8,7 @@
 
   :root{
     --ink:#233244; --gray:#6b7a8a; --rule:#cfd8e0;
-    /* 四色语义：o 短语搭配 / g 词汇用法 / b 其他语法 / p 副词修饰 */
+    /* 四色语义：b 语法/时态/语态 / o 词汇·短语·搭配 / p 从句·句型 / g 篇章结构 */
     --o:#FF9F43; --o-d:#d97a16; --o-bg:rgba(255,159,67,.36); --o-soft:#fff3e6;
     --g:#27ae60; --g-d:#1e8449; --g-bg:rgba(39,174,96,.30); --g-soft:#e9f7ea;
     --b:#2E7CD6; --b-d:#1f5fa8; --b-bg:rgba(46,124,214,.28); --b-soft:#e8f2fc;
@@ -50,28 +50,25 @@
   }
   @media print{ body{background:#fff} .page{margin:0; box-shadow:none; border:none; border-radius:0;} }
 
-  /* ---------- ① 顶部标题栏 ---------- */
+  /* ---------- ① 顶部深蓝色标题栏 ---------- */
   .topbar{
     display:flex; align-items:center; gap:3mm;
     padding:2.4mm 3.5mm; border-radius:2.4mm;
-    background:linear-gradient(90deg,#fdf3c7,#eaf4ff); border:1.2px solid #f2e2a4;
+    background:#1f3a6e; border:1.2px solid #16294f;
   }
-  .series{ background:var(--b); color:#fff; font-weight:700; font-size:9.5pt; padding:1mm 3mm; border-radius:2mm; white-space:nowrap; }
+  .series{ background:rgba(255,255,255,.18); color:#fff; font-weight:700; font-size:9.5pt; padding:1mm 3mm; border-radius:2mm; white-space:nowrap; }
   .lesson-no{ background:var(--yellow); color:#3a2f00; font-weight:900; font-size:10.5pt; padding:1mm 3.2mm; border-radius:2mm; white-space:nowrap; }
-  .title-en{ font-size:16pt; font-weight:900; color:var(--b-d); letter-spacing:.2pt; }
-  .title-cn{ font-size:10.5pt; color:var(--ink); margin-left:auto; white-space:nowrap; }
+  .title-en{ font-size:16pt; font-weight:900; color:#fff; letter-spacing:.2pt; }
+  .title-cn{ font-size:10.5pt; color:#dbe6f5; margin-left:auto; white-space:nowrap; }
 
-  /* ---------- ② 听力导入区 ---------- */
-  .listening{ display:flex; gap:3mm; }
-  .listen-box{
-    flex:1; background:var(--pink); border-left:1.5mm solid #e58bb0;
-    border-radius:2mm; padding:1.8mm 3mm;
-  }
-  .listen-en{ margin:0; font-size:10pt; font-weight:700; color:#8a2b55; }
-  .listen-cn{ margin:.4mm 0 0; font-size:8.4pt; color:#7a5566; }
+  /* ---------- ② 浅黄色听力问题区 ---------- */
+  .listening{ display:flex; gap:3mm; background:#FFF3B0; border-left:1.5mm solid var(--yellow); border-radius:2.4mm; padding:1.8mm 3mm; }
+  .listen-box{ flex:1; background:transparent; border-left:none; border-radius:0; padding:0; }
+  .listen-en{ margin:0; font-size:10pt; font-weight:700; color:#6b5300; }
+  .listen-cn{ margin:.4mm 0 0; font-size:8.4pt; color:#8a7426; }
   .listen-q{
-    flex:1; background:#FFF3B0; border-left:1.5mm solid var(--yellow);
-    border-radius:2mm; padding:1.8mm 3mm; display:flex; flex-direction:column; justify-content:center;
+    flex:1; background:transparent; border-left:1.5mm solid #e6c84a; border-radius:0;
+    padding:0 0 0 3mm; display:flex; flex-direction:column; justify-content:center;
     font-size:10pt; font-weight:800; color:#6b5300;
   }
 
@@ -271,13 +268,13 @@
     <div class="left">
       <article class="passage">
         <!-- 标注写法：编号徽章在前，高亮短语在后；徽章类 / 高亮类 / 解析条目类三者同色
-             非时态：mk-o/hl-o/n-o（短语）、n-g（词汇）、n-b（其他语法）、n-p（副词）
+             非时态：mk-b/hl-b/n-b（语法/语态）、n-o（词汇·短语·搭配）、n-p（从句·句型）、n-g（篇章结构）
              时态：  mk-t6/hl-t6/n-t6（过去进行时，t1..t16 按时态表选用） -->
         <p>{{PASSAGE_P1}}</p>
         <p>{{PASSAGE_P2}}</p>
       </article>
 
-      <!-- ④ 左栏底部三卡 -->
+      <!-- ④ 左栏底部三卡：核心语法 4–6 条 / 重点短语 5–8 条 / 课文结构 中文+箭头 -->
       <div class="cards">
         <section class="card card-purple">
           <h3>核心语法 / Grammar</h3>
@@ -285,6 +282,9 @@
             <li>{{CARD_B1}}</li>
             <li>{{CARD_B2}}</li>
             <li>{{CARD_B3}}</li>
+            <li>{{CARD_B4}}</li>
+            <li>{{CARD_B5}}</li>
+            <li>{{CARD_B6}}</li>
           </ul>
         </section>
         <section class="card card-orange">
@@ -293,6 +293,11 @@
             <li>{{CARD_O1}}</li>
             <li>{{CARD_O2}}</li>
             <li>{{CARD_O3}}</li>
+            <li>{{CARD_O4}}</li>
+            <li>{{CARD_O5}}</li>
+            <li>{{CARD_O6}}</li>
+            <li>{{CARD_O7}}</li>
+            <li>{{CARD_O8}}</li>
           </ul>
         </section>
         <section class="card card-green">
@@ -309,10 +314,10 @@
     <aside class="notes">
       <h2 class="notes-title">重点解析 / Key Points</h2>
       <div class="legend">
-        <span class="lg-o"><i></i>短语搭配</span>
-        <span class="lg-g"><i></i>词汇用法</span>
-        <span class="lg-b"><i></i>其他语法</span>
-        <span class="lg-p"><i></i>副词修饰</span>
+        <span class="lg-b"><i></i>语法·语态</span>
+        <span class="lg-o"><i></i>词汇·短语·搭配</span>
+        <span class="lg-p"><i></i>从句·句型</span>
+        <span class="lg-g"><i></i>篇章结构</span>
         <span class="lg-t"><i></i>时态</span>
       </div>
       <ol class="note-list">
@@ -320,7 +325,7 @@
         <li class="note n-o">
           <div class="idx">1</div>
           <div class="note-body">
-            <p class="note-head"><b>{{NOTE_WORD}}</b><span class="tag">短语搭配</span></p>
+            <p class="note-head"><b>{{NOTE_WORD}}</b><span class="tag">词汇·短语·搭配</span></p>
             <p class="note-mean">{{NOTE_MEANING}}</p>
             <p class="note-eg">{{NOTE_EXAMPLE}}</p>
           </div>

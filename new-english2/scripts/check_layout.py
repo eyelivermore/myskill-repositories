@@ -4,8 +4,8 @@
 用法: python check_layout.py <file.html>
 
 静态结构检查（不需要浏览器）：@page 设置、单页容器、无图片/外部资源、
-分类配色（短语/词汇/其他语法/副词 + 16 时态）、徽章与解析条目一一对应、
-课文区无中文、左右栏布局（右栏 ≤40%）、底部三卡齐全。
+分类配色（蓝=语法/时态/语态、橙=词汇/短语/搭配、紫=从句/句型、绿=篇章结构 + 16 时态细分）、
+徽章与解析条目一一对应、课文区无中文、左右栏布局（右栏 ≤40%）、底部三卡齐全。
 """
 import re
 import sys
@@ -109,6 +109,19 @@ def main() -> int:
     need("重点解析" in html, "右侧【重点解析】区")
     for kw in ["核心语法", "重点短语", "课文结构"]:
         need(kw in html, f"底部三卡之「{kw}」")
+
+    # 7.1 三卡条目数量与结构写法
+    def card_items(cls):
+        m = re.search(rf'<section class="card {cls}">(.*?)</section>', html, re.S)
+        return re.findall(r"<li>(.*?)</li>", m.group(1), re.S) if m else []
+
+    b_items = card_items("card-purple")
+    o_items = card_items("card-orange")
+    g_items = card_items("card-green")
+    need(4 <= len(b_items) <= 6, f"核心语法 {len(b_items)} 条（应 4-6）")
+    need(5 <= len(o_items) <= 8, f"重点短语 {len(o_items)} 条（应 5-8）")
+    need(len(g_items) >= 2, f"课文结构 {len(g_items)} 层（应 ≥2）")
+    need(any("→" in x for x in g_items), "课文结构用中文 + 箭头（→）串联，不用行数编号")
 
     # 8. 体量预警（一页装得下的软上限）
     words = len(re.findall(r"[A-Za-z']+", re.sub(r"<[^>]+>", " ", passage)))
