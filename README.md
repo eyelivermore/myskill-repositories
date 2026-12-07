@@ -6,7 +6,7 @@
 
 | 技能 | 说明 |
 |---|---|
-| [new-english2](./new-english2) | 英语课文 A4 横向可打印学习单：16 种时态分色高亮、右栏重点解析 |
+| [new-english2](./new-english2) | 英语课文 A4 横向可打印学习单：生成的是HTML网页，更节省Token
 | [new-english-to-poster](./new-english-to-poster) | 英语课文精读图：3200×1800 彩色知识点海报，四色高亮 + 逐条解析（思路源自抖音「谷sir说英语」） |
 
 ## 目录规范
