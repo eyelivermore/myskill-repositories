@@ -56,10 +56,10 @@
     padding:2.4mm 3.5mm; border-radius:2.4mm;
     background:#1f3a6e; border:1.2px solid #16294f;
   }
-  .series{ background:rgba(255,255,255,.18); color:#fff; font-weight:700; font-size:9.5pt; padding:1mm 3mm; border-radius:2mm; white-space:nowrap; }
-  .lesson-no{ background:var(--yellow); color:#3a2f00; font-weight:900; font-size:10.5pt; padding:1mm 3.2mm; border-radius:2mm; white-space:nowrap; }
-  .title-en{ font-size:16pt; font-weight:900; color:#fff; letter-spacing:.2pt; }
-  .title-cn{ font-size:10.5pt; color:#dbe6f5; margin-left:auto; white-space:nowrap; }
+  .series{ background:rgba(255,255,255,.18); color:#fff; font-weight:700; font-size:9.5pt; padding:1mm 3mm; border-radius:2mm; white-space:nowrap; flex:0 0 auto; }
+  .lesson-no{ background:var(--yellow); color:#3a2f00; font-weight:900; font-size:10.5pt; padding:1mm 3.2mm; border-radius:2mm; white-space:nowrap; flex:0 0 auto; }
+  .title-en{ font-size:15pt; font-weight:900; color:#fff; letter-spacing:.2pt; min-width:0; line-height:1.18; }
+  .title-cn{ font-size:10.5pt; color:#dbe6f5; margin-left:auto; white-space:nowrap; flex:0 0 auto; }
 
   /* ---------- ② 浅黄色听力问题区（放在左栏，宽度与正文对齐） ---------- */
   .listening{ display:flex; flex-direction:column; gap:1mm; flex:0 0 auto;
@@ -246,17 +246,16 @@
 <body>
 <div class="page">
 
-  <!-- ① 标题栏（通栏） -->
-  <header class="topbar">
-    <span class="series">{{SERIES}}</span>
-    <span class="lesson-no">{{LESSON_NO}}</span>
-    <span class="title-en">{{TITLE_EN}}</span>
-    <span class="title-cn">{{TITLE_CN}}</span>
-  </header>
-
-  <!-- ② 左栏：听力区（宽度与正文对齐）+ 课文 + 下部三卡；右栏：重点解析（≤40%） -->
+  <!-- ① 左栏：标题栏（宽度与正文对齐）+ 听力区 + 课文 + 下部三卡；右栏：重点解析（与标题栏同顶，贯通全高） -->
   <div class="main">
     <div class="left">
+      <header class="topbar">
+        <span class="series">{{SERIES}}</span>
+        <span class="lesson-no">{{LESSON_NO}}</span>
+        <span class="title-en">{{TITLE_EN}}</span>
+        <span class="title-cn">{{TITLE_CN}}</span>
+      </header>
+
       <section class="listening">
         <div class="listen-box">
           <p class="listen-en">First listen and then answer the question.</p>
