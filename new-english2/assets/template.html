@@ -61,15 +61,15 @@
   .title-en{ font-size:16pt; font-weight:900; color:#fff; letter-spacing:.2pt; }
   .title-cn{ font-size:10.5pt; color:#dbe6f5; margin-left:auto; white-space:nowrap; }
 
-  /* ---------- ② 浅黄色听力问题区 ---------- */
-  .listening{ display:flex; gap:3mm; background:#FFF3B0; border-left:1.5mm solid var(--yellow); border-radius:2.4mm; padding:1.8mm 3mm; }
-  .listen-box{ flex:1; background:transparent; border-left:none; border-radius:0; padding:0; }
-  .listen-en{ margin:0; font-size:10pt; font-weight:700; color:#6b5300; }
-  .listen-cn{ margin:.4mm 0 0; font-size:8.4pt; color:#8a7426; }
+  /* ---------- ② 浅黄色听力问题区（放在左栏，宽度与正文对齐） ---------- */
+  .listening{ display:flex; flex-direction:column; gap:1mm; flex:0 0 auto;
+    background:#FFF3B0; border-left:1.5mm solid var(--yellow); border-radius:2.4mm; padding:1.6mm 3mm; }
+  .listen-box{ background:transparent; border-left:none; border-radius:0; padding:0; }
+  .listen-en{ margin:0; font-size:9.6pt; font-weight:700; color:#6b5300; }
+  .listen-cn{ margin:.4mm 0 0; font-size:8pt; color:#8a7426; }
   .listen-q{
-    flex:1; background:transparent; border-left:1.5mm solid #e6c84a; border-radius:0;
-    padding:0 0 0 3mm; display:flex; flex-direction:column; justify-content:center;
-    font-size:10pt; font-weight:800; color:#6b5300;
+    background:transparent; border-top:1px dashed #e0c04a; border-left:none; border-radius:0;
+    padding:1.2mm 0 0; font-size:9.8pt; font-weight:800; color:#6b5300;
   }
 
   /* ---------- ③ 主体：左栏（课文 + 三卡）/ 右栏（重点解析） ---------- */
@@ -246,7 +246,7 @@
 <body>
 <div class="page">
 
-  <!-- ① 标题栏 -->
+  <!-- ① 标题栏（通栏） -->
   <header class="topbar">
     <span class="series">{{SERIES}}</span>
     <span class="lesson-no">{{LESSON_NO}}</span>
@@ -254,18 +254,17 @@
     <span class="title-cn">{{TITLE_CN}}</span>
   </header>
 
-  <!-- ② 听力导入区 -->
-  <section class="listening">
-    <div class="listen-box">
-      <p class="listen-en">First listen and then answer the question.</p>
-      <p class="listen-cn">先听录音，然后回答以下问题。</p>
-    </div>
-    <div class="listen-q">{{LISTENING_Q_EN}}</div>
-  </section>
-
-  <!-- ③ 左栏：上部课文 + 下部三卡；右栏：重点解析（宽度 ≤40%，随内容长短） -->
+  <!-- ② 左栏：听力区（宽度与正文对齐）+ 课文 + 下部三卡；右栏：重点解析（≤40%） -->
   <div class="main">
     <div class="left">
+      <section class="listening">
+        <div class="listen-box">
+          <p class="listen-en">First listen and then answer the question.</p>
+          <p class="listen-cn">先听录音，然后回答以下问题。</p>
+        </div>
+        <div class="listen-q">{{LISTENING_Q_EN}}</div>
+      </section>
+
       <article class="passage">
         <!-- 标注写法：编号徽章在前，高亮短语在后；徽章类 / 高亮类 / 解析条目类三者同色
              非时态：mk-b/hl-b/n-b（语法/语态）、n-o（词汇·短语·搭配）、n-p（从句·句型）、n-g（篇章结构）
