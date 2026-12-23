@@ -8,6 +8,7 @@
 |---|---|
 | [new-english2](./new-english2) | 英语课文 生成HTML网页,A4 横向可打印学习单，更节省Token
 | [new-english-to-poster](./new-english-to-poster) | 英语课文精读图：3200×1800 彩色知识点海报，四色高亮 + 逐条解析（思路源自抖音「谷sir说英语」） |
+| [douyin-to-obsidian](./douyin-to-obsidian) | 抖音分享链接 / 纯文字归档到 Obsidian：云端 ASR 出带时间戳逐字稿，纯文字原样入库 |
 
 ## 目录规范
 
